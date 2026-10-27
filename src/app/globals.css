@@ -73,24 +73,19 @@ body {
 
 .stat-glow {
   display: inline-block;
-  animation: statGlow 1.6s ease-in-out infinite;
+  animation: statGlow 3.2s ease-in-out infinite;
 }
 
 @keyframes statGlow {
   0%, 100% {
-    transform: scale(0.94);
-    opacity: 0.75;
     text-shadow:
       0 0 6px rgba(47, 128, 255, 0.3),
-      0 0 12px rgba(47, 128, 255, 0.15);
+      0 0 14px rgba(47, 128, 255, 0.15);
   }
   50% {
-    transform: scale(1.14);
-    opacity: 1;
     text-shadow:
-      0 0 22px rgba(47, 128, 255, 1),
-      0 0 50px rgba(47, 128, 255, 0.75),
-      0 0 90px rgba(47, 128, 255, 0.45);
+      0 0 10px rgba(47, 128, 255, 0.55),
+      0 0 22px rgba(47, 128, 255, 0.3);
   }
 }
 
@@ -101,6 +96,6 @@ body {
   .aurora-blob,
   .stat-glow {
     animation: none !important;
-    text-shadow: 0 0 16px rgba(47, 128, 255, 0.7) !important;
+    text-shadow: 0 0 10px rgba(47, 128, 255, 0.4) !important;
   }
 }

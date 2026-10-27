@@ -45,8 +45,8 @@ export default function ExperiencePage() {
           </div>
         </div>
 
-        <Experience />
-        <Shipped />
+        <Experience index="01" />
+        <Shipped index="02" />
       </main>
       <Footer />
     </>

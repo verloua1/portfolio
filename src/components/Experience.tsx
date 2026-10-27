@@ -5,7 +5,13 @@ import { Landmark } from "lucide-react";
 import SectionHeading from "./SectionHeading";
 import { experience } from "@/lib/data";
 
-export default function Experience({ condensed = false }: { condensed?: boolean }) {
+export default function Experience({
+  condensed = false,
+  index = "02",
+}: {
+  condensed?: boolean;
+  index?: string;
+}) {
   return (
     <section
       id={condensed ? "highlights" : "experience"}
@@ -13,7 +19,7 @@ export default function Experience({ condensed = false }: { condensed?: boolean 
     >
       <div className="mx-auto max-w-6xl">
         <SectionHeading
-          index="02"
+          index={index}
           eyebrow="Track record"
           title={condensed ? "Highlights" : "Experience"}
         />

@@ -4,11 +4,11 @@ import { motion } from "framer-motion";
 import SectionHeading from "./SectionHeading";
 import { shipped } from "@/lib/data";
 
-export default function Shipped() {
+export default function Shipped({ index = "03" }: { index?: string }) {
   return (
     <section id="shipped" className="border-b border-border px-6 py-20 sm:px-10 sm:py-28">
       <div className="mx-auto max-w-6xl">
-        <SectionHeading index="03" eyebrow="Shipped to" title="PRODUCTION" />
+        <SectionHeading index={index} eyebrow="Shipped to" title="PRODUCTION" />
 
         <div className="grid gap-6 lg:grid-cols-3">
           {shipped.map((item, i) => (

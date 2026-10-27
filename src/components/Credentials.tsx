@@ -23,16 +23,6 @@ export default function Credentials() {
             <p className="mt-1 text-sm text-foreground sm:text-base">
               {credentials.clearance}
             </p>
-            <div className="mt-2 flex gap-2">
-              {credentials.badges.map((b) => (
-                <span
-                  key={b}
-                  className="rounded border border-border px-2 py-0.5 font-mono text-[11px] text-muted"
-                >
-                  {b}
-                </span>
-              ))}
-            </div>
           </div>
         </div>
 

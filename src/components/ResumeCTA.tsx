@@ -5,11 +5,11 @@ import { Download } from "lucide-react";
 import SectionHeading from "./SectionHeading";
 import { profile } from "@/lib/data";
 
-export default function ResumeCTA() {
+export default function ResumeCTA({ index = "04" }: { index?: string }) {
   return (
     <section id="resume" className="border-b border-border px-6 py-20 sm:px-10 sm:py-28">
       <div className="mx-auto max-w-6xl">
-        <SectionHeading index="04" eyebrow="Full detail" title="Resume" />
+        <SectionHeading index={index} eyebrow="Full detail" title="Resume" />
 
         <motion.div
           initial={{ opacity: 0, y: 20 }}

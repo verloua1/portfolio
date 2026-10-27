@@ -19,7 +19,7 @@ export default function Home() {
         <Credentials />
         <Experience condensed />
         <Testimonial />
-        <ResumeCTA />
+        <ResumeCTA index="03" />
       </main>
       <Footer />
     </>

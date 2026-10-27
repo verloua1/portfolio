@@ -3,12 +3,10 @@
 import { motion } from "framer-motion";
 import { Mail } from "lucide-react";
 import LinkedinIcon from "./icons/LinkedinIcon";
-import GithubIcon from "./icons/GithubIcon";
 import { profile } from "@/lib/data";
 
 const links = [
   { href: `mailto:${profile.email}`, label: profile.email, icon: Mail },
-  { href: profile.github, label: "GitHub", icon: GithubIcon },
   { href: profile.linkedin, label: "LinkedIn", icon: LinkedinIcon },
 ];
 

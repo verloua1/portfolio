@@ -13,10 +13,29 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const siteUrl = "https://verloua.com";
+const title = "Louis Vera — Full Stack Engineer";
+const description =
+  "Full Stack Engineer specializing in Java, Spring Boot, React, and Next.js — modernizing large-scale systems and building schema-driven UI platforms.";
+
 export const metadata: Metadata = {
-  title: "Louis Vera — Full Stack Engineer",
-  description:
-    "Full Stack Engineer specializing in Java, Spring Boot, React, and Next.js — modernizing large-scale systems and building schema-driven UI platforms.",
+  metadataBase: new URL(siteUrl),
+  title,
+  description,
+  alternates: { canonical: siteUrl },
+  openGraph: {
+    title,
+    description,
+    url: siteUrl,
+    siteName: "Louis Vera",
+    type: "website",
+  },
+  twitter: {
+    card: "summary",
+    title,
+    description,
+  },
+  robots: { index: true, follow: true },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

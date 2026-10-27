@@ -9,7 +9,7 @@ export const profile = {
   status: "Currently building IRS modernization infra @ CTEC",
   email: "louisvera01@gmail.com",
   linkedin: "https://linkedin.com/in/louis-vera",
-  resumeUrl: "/LouisVera-Resume.pdf",
+  resumeUrl: "/veraLouisResume.pdf",
   location: "Remote",
 };
 

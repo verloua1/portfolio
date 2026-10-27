@@ -5,10 +5,21 @@ import Experience from "@/components/Experience";
 import Shipped from "@/components/Shipped";
 import Footer from "@/components/Footer";
 
+const title = "Experience & Case Studies — Louis Vera";
+const description =
+  "Full work history and case studies for Louis Vera — IRS modernization engineering, Java/Spring Boot microservices, and schema-driven UI platforms.";
+
 export const metadata: Metadata = {
-  title: "Experience & Case Studies — Louis Vera",
-  description:
-    "Full work history and case studies for Louis Vera — IRS modernization engineering, Java/Spring Boot microservices, and schema-driven UI platforms.",
+  title,
+  description,
+  alternates: { canonical: "https://verloua.com/experience" },
+  openGraph: {
+    title,
+    description,
+    url: "https://verloua.com/experience",
+    siteName: "Louis Vera",
+    type: "website",
+  },
 };
 
 export default function ExperiencePage() {

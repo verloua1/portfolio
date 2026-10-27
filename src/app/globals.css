@@ -1,26 +1,106 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #0a0a0b;
+  --foreground: #f2f1ee;
+  --muted: #8b8d93;
+  --surface: #141417;
+  --border: rgba(255, 255, 255, 0.08);
+  --accent: #bdb6a6;
+  --accent-soft: rgba(189, 182, 166, 0.14);
+  --accent-blue: #2f80ff;
+  --accent-purple: #bd93f9;
+  --accent-cyan: #8be9fd;
+  --accent-green: #50fa7b;
+  --accent-orange: #ffb86c;
+  --accent-pink: #ff79c6;
+  --cream: #f4f1ea;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-surface: var(--surface);
+  --color-border: var(--border);
+  --color-accent: var(--accent);
+  --color-accent-blue: var(--accent-blue);
+  --color-accent-purple: var(--accent-purple);
+  --color-accent-cyan: var(--accent-cyan);
+  --color-accent-green: var(--accent-green);
+  --color-accent-orange: var(--accent-orange);
+  --color-accent-pink: var(--accent-pink);
+  --color-cream: var(--cream);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  position: relative;
+}
+
+::selection {
+  background: var(--accent);
+  color: #0a0a0b;
+}
+
+* {
+  scroll-margin-top: 5.5rem;
+}
+
+.aurora-blob {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(110px);
+  will-change: transform;
+}
+
+.grain {
+  background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.4'/%3E%3C/svg%3E");
+  opacity: 0.045;
+}
+
+@keyframes auroraDrift {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(3%, 4%) scale(1.06); }
+}
+
+.stat-glow {
+  display: inline-block;
+  animation: statGlow 1.6s ease-in-out infinite;
+}
+
+@keyframes statGlow {
+  0%, 100% {
+    transform: scale(0.94);
+    opacity: 0.75;
+    text-shadow:
+      0 0 6px rgba(47, 128, 255, 0.3),
+      0 0 12px rgba(47, 128, 255, 0.15);
+  }
+  50% {
+    transform: scale(1.14);
+    opacity: 1;
+    text-shadow:
+      0 0 22px rgba(47, 128, 255, 1),
+      0 0 50px rgba(47, 128, 255, 0.75),
+      0 0 90px rgba(47, 128, 255, 0.45);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .aurora-blob,
+  .stat-glow {
+    animation: none !important;
+    text-shadow: 0 0 16px rgba(47, 128, 255, 0.7) !important;
+  }
 }

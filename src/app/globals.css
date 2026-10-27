@@ -73,29 +73,16 @@ body {
 
 .stat-glow {
   display: inline-block;
-  animation: statGlow 3.2s ease-in-out infinite;
-}
-
-@keyframes statGlow {
-  0%, 100% {
-    text-shadow:
-      0 0 6px rgba(47, 128, 255, 0.3),
-      0 0 14px rgba(47, 128, 255, 0.15);
-  }
-  50% {
-    text-shadow:
-      0 0 10px rgba(47, 128, 255, 0.55),
-      0 0 22px rgba(47, 128, 255, 0.3);
-  }
+  text-shadow:
+    0 0 6px rgba(47, 128, 255, 0.3),
+    0 0 14px rgba(47, 128, 255, 0.15);
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-  .aurora-blob,
-  .stat-glow {
+  .aurora-blob {
     animation: none !important;
-    text-shadow: 0 0 10px rgba(47, 128, 255, 0.4) !important;
   }
 }

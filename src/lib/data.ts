@@ -21,7 +21,7 @@ export const stats = [
 ];
 
 export const credentials = {
-  clearance: "Active Public Trust (MBI) — favorably adjudicated, through Feb 2031",
+  clearance: "Active Public Trust (MBI), Dept. of Treasury, favorably adjudicated through Feb 2031",
   badges: ["GFE", "PIV Badge"],
   certifications: [
     "NVIDIA AI Technical Curriculum (2025)",

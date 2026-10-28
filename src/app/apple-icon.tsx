@@ -18,9 +18,11 @@ export default function AppleIcon() {
           fontSize: 72,
           fontWeight: 700,
           fontFamily: "monospace",
+          lineHeight: 1,
+          letterSpacing: "-2px",
         }}
       >
-        LV
+        <span style={{ transform: "translateY(-4px)" }}>LV</span>
       </div>
     ),
     { ...size }

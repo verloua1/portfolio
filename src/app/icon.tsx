@@ -19,9 +19,11 @@ export default function Icon() {
           fontSize: 16,
           fontWeight: 700,
           fontFamily: "monospace",
+          lineHeight: 1,
+          letterSpacing: "-0.5px",
         }}
       >
-        LV
+        <span style={{ transform: "translateY(-1px)" }}>LV</span>
       </div>
     ),
     { ...size }

@@ -24,7 +24,7 @@ export default function Footer() {
             Let&apos;s talk
           </p>
           <h2 className="mt-2 max-w-xl text-3xl font-semibold tracking-tight text-foreground sm:text-5xl">
-            Open to full-stack engineering roles — and independent consulting engagements.
+            Open to full-stack engineering roles.
           </h2>
           <p className="mt-4 max-w-md text-muted">
             Reach out directly by email or LinkedIn — no forms, no gatekeeping.

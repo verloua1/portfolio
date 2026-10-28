@@ -36,7 +36,7 @@ export const testimonials = [
     quote:
       "I had the pleasure of working with Louis on our team. He demonstrated strong proficiency in Java and React, contributing effectively to both backend and frontend development. Louis is a quick learner — his diligent work ethic and consistent attention to detail made him a reliable and valuable team member. I am confident he will make meaningful contributions in any future role.",
     author: "Dosu Mahat",
-    role: "Independent Senior Consultant, ex-Java Architect at Oracle · 25+ years in software engineering — directly managed Louis",
+    role: "Independent Senior Consultant, ex-Java Architect at Oracle · 25+ years in software engineering — directly managed Louis on the ERS/ERA team",
   },
   {
     quote:

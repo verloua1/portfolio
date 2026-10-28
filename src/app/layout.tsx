@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import Script from "next/script";
 import "./globals.css";
 import Aurora from "@/components/Aurora";
 
@@ -47,6 +48,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="min-h-full flex flex-col bg-background text-foreground">
         <Aurora />
         {children}
+        <Script
+          src="https://static.cloudflareinsights.com/beacon.min.js"
+          data-cf-beacon='{"token": "885449f9a4ac4028bd190f9fd3671636"}'
+          strategy="afterInteractive"
+        />
       </body>
     </html>
   );

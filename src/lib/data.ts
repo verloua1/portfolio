@@ -31,12 +31,20 @@ export const credentials = {
   ],
 };
 
-export const testimonial = {
-  quote:
-    "I had the pleasure of working with Louis on our team. He demonstrated strong proficiency in Java and React, contributing effectively to both backend and frontend development. Louis is a quick learner — his diligent work ethic and consistent attention to detail made him a reliable and valuable team member. I am confident he will make meaningful contributions in any future role.",
-  author: "Dosu Mahat",
-  role: "Independent Senior Consultant, ex-Java Architect at Oracle · 25+ years in software engineering — directly managed Louis",
-};
+export const testimonials = [
+  {
+    quote:
+      "I had the pleasure of working with Louis on our team. He demonstrated strong proficiency in Java and React, contributing effectively to both backend and frontend development. Louis is a quick learner — his diligent work ethic and consistent attention to detail made him a reliable and valuable team member. I am confident he will make meaningful contributions in any future role.",
+    author: "Dosu Mahat",
+    role: "Independent Senior Consultant, ex-Java Architect at Oracle · 25+ years in software engineering — directly managed Louis",
+  },
+  {
+    quote:
+      "The thing that stood out most: Louis never cared whose name was on the ticket. If something was blocked or someone was stuck, he'd jump in and help, no fuss, no keeping score. He's also just very good at what he does — solid developer, clear communicator, and he thinks about impact rather than just closing tasks. He asks the right questions early and saves everyone headaches later.",
+    author: "Homayoon Behroozian",
+    role: "Java Developer, IRS — worked with Louis on IRPS",
+  },
+];
 
 export const skills = [
   {

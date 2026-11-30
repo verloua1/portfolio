@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 import { LogoMark } from "@/lib/logo";
-
+export const dynamic = "force-static";
 export const size = { width: 180, height: 180 };
 export const contentType = "image/png";
 

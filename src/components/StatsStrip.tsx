@@ -49,7 +49,7 @@ export default function StatsStrip() {
             <dt className="order-2 font-mono text-xs uppercase tracking-wide text-muted">
               {stat.label}
             </dt>
-            <dd className="stat-glow order-1 text-3xl font-semibold text-accent-blue sm:text-4xl">
+            <dd className="order-1 text-3xl font-semibold text-accent sm:text-4xl">
               <Counter value={stat.value} suffix={stat.suffix} />
             </dd>
           </div>

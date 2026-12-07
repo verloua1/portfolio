@@ -58,7 +58,7 @@ export default function Hero() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -6 }}
                 transition={{ duration: 0.4 }}
-                className="inline-block text-accent-purple"
+                className="inline-block text-accent"
               >
                 {role}
               </motion.span>
@@ -83,14 +83,14 @@ export default function Hero() {
             <a
               href={profile.resumeUrl}
               download
-              className="inline-flex items-center gap-2 rounded-full bg-cream px-5 py-3 text-sm font-medium text-background transition-opacity hover:opacity-90"
+              className="btn btn-primary px-5 py-3 text-sm"
             >
               <Download size={16} />
               Download resume
             </a>
             <a
               href="#contact"
-              className="inline-flex items-center gap-2 rounded-full border border-border px-5 py-3 text-sm font-medium text-foreground transition-colors hover:border-accent/50"
+              className="btn px-5 py-3 text-sm"
             >
               Get in touch
             </a>

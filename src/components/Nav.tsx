@@ -29,7 +29,7 @@ export default function Nav() {
     >
       <nav className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4 sm:px-10">
         <Link href="/" className="flex items-center gap-2.5">
-          <span className="flex h-7 w-7 items-center justify-center rounded-md border border-border bg-surface font-mono text-xs font-semibold text-foreground">
+          <span className="flex h-7 w-7 items-center justify-center brutal font-mono text-xs font-semibold text-foreground">
             LV
           </span>
           <span className="font-mono text-sm font-medium tracking-tight text-foreground">
@@ -53,7 +53,7 @@ export default function Nav() {
         <div className="hidden items-center gap-3 md:flex">
           <Link
             href="/#contact"
-            className="rounded-full bg-cream px-4 py-2 text-sm font-medium text-background transition-opacity hover:opacity-90"
+            className="btn btn-primary px-4 py-2 text-sm"
           >
             Get in touch
           </Link>
@@ -85,7 +85,7 @@ export default function Nav() {
           <Link
             href="/#contact"
             onClick={() => setOpen(false)}
-            className="mt-2 w-fit rounded-full bg-cream px-4 py-2 text-sm font-medium text-background"
+            className="btn btn-primary mt-2 w-fit px-4 py-2 text-sm"
           >
             Get in touch
           </Link>

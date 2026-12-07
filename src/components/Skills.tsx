@@ -26,7 +26,7 @@ export default function Skills() {
                 {group.items.map((item) => (
                   <span
                     key={item}
-                    className="rounded-md border border-border bg-surface px-3 py-1.5 text-sm text-foreground transition-colors hover:border-accent/40"
+                    className="brutal brutal-hover px-3 py-1.5 text-sm text-foreground"
                   >
                     {item}
                   </span>

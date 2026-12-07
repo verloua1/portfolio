@@ -18,7 +18,7 @@ export default function Shipped({ index = "03" }: { index?: string }) {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-60px" }}
               transition={{ duration: 0.5, delay: i * 0.08 }}
-              className="group flex flex-col gap-4 rounded-lg border border-border bg-surface p-6 transition-colors hover:border-accent/40"
+              className="group flex flex-col gap-4 brutal brutal-hover p-6"
             >
               <div>
                 <h3 className="text-lg font-semibold text-foreground">
@@ -44,7 +44,7 @@ export default function Shipped({ index = "03" }: { index?: string }) {
                 {item.tech.map((t) => (
                   <span
                     key={t}
-                    className="rounded border border-border px-2 py-1 font-mono text-[11px] text-muted"
+                    className="rounded border border-border bg-surface-2 px-2 py-1 font-mono text-[11px] text-muted"
                   >
                     {t}
                   </span>

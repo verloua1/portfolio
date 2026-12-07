@@ -1,38 +1,50 @@
 @import "tailwindcss";
 
+/* Warm paper palette, light by default with a matching dark mode */
 :root {
-  --background: #0a0a0b;
-  --foreground: #f2f1ee;
-  --muted: #8b8d93;
-  --surface: #141417;
-  --border: rgba(255, 255, 255, 0.08);
-  --accent: #bdb6a6;
-  --accent-soft: rgba(189, 182, 166, 0.14);
-  --accent-blue: #2f80ff;
-  --accent-purple: #bd93f9;
-  --accent-cyan: #8be9fd;
-  --accent-green: #50fa7b;
-  --accent-orange: #ffb86c;
-  --accent-pink: #ff79c6;
-  --cream: #f4f1ea;
+  --background: #eee9df;
+  --surface: #f8f5ee;
+  --surface-2: #e4ddd0;
+  --foreground: #2b2a27;
+  --muted: #55514a;
+  --subtle: #99938a;
+  --border: rgba(43, 42, 39, 0.14);
+  --ink: #2b2a27;
+  --shadow: #8f8a80;
+  --accent: #3554f5;
+  --accent-hover: #2340d6;
+  --on-accent: #f8f5ee;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #1b1b1a;
+    --surface: #232321;
+    --surface-2: #2c2c2a;
+    --foreground: #dcd8cf;
+    --muted: #b8b3aa;
+    --subtle: #6b665c;
+    --border: rgba(220, 216, 207, 0.12);
+    --ink: #dcd8cf;
+    --shadow: #3a3833;
+    --accent: #8ea2ff;
+    --accent-hover: #aabaff;
+    --on-accent: #1b1b1a;
+  }
 }
 
 @theme inline {
   --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
   --color-foreground: var(--foreground);
   --color-muted: var(--muted);
-  --color-surface: var(--surface);
+  --color-subtle: var(--subtle);
   --color-border: var(--border);
+  --color-ink: var(--ink);
   --color-accent: var(--accent);
-  --color-accent-blue: var(--accent-blue);
-  --color-accent-purple: var(--accent-purple);
-  --color-accent-cyan: var(--accent-cyan);
-  --color-accent-green: var(--accent-green);
-  --color-accent-orange: var(--accent-orange);
-  --color-accent-pink: var(--accent-pink);
-  --color-cream: var(--cream);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-inter), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
 }
 
 html {
@@ -42,47 +54,67 @@ html {
 body {
   background: var(--background);
   color: var(--foreground);
-  position: relative;
 }
 
 ::selection {
   background: var(--accent);
-  color: #0a0a0b;
+  color: var(--on-accent);
 }
 
 * {
   scroll-margin-top: 5.5rem;
 }
 
-.aurora-blob {
-  position: absolute;
-  border-radius: 9999px;
-  filter: blur(110px);
-  will-change: transform;
+/* Solid border + hard offset shadow */
+.brutal {
+  border: 2px solid var(--ink);
+  border-radius: 0.375rem;
+  background: var(--surface);
+  box-shadow: 2px 2px 0 var(--shadow);
 }
 
-.grain {
-  background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.4'/%3E%3C/svg%3E");
-  opacity: 0.045;
+.brutal-hover {
+  transition: transform 0.1s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.1s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
-@keyframes auroraDrift {
-  0%, 100% { transform: translate(0, 0) scale(1); }
-  50% { transform: translate(3%, 4%) scale(1.06); }
+.brutal-hover:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 4px 4px 0 var(--shadow);
 }
 
-.stat-glow {
-  display: inline-block;
-  text-shadow:
-    0 0 6px rgba(47, 128, 255, 0.3),
-    0 0 14px rgba(47, 128, 255, 0.15);
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border: 2px solid var(--ink);
+  border-radius: 0.375rem;
+  background: var(--surface);
+  color: var(--foreground);
+  box-shadow: 2px 2px 0 var(--shadow);
+  font-weight: 500;
+  transition: transform 0.1s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.1s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.btn:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 4px 4px 0 var(--shadow);
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.btn-primary:hover {
+  background: var(--accent-hover);
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-  .aurora-blob {
-    animation: none !important;
+  .btn,
+  .brutal-hover {
+    transition: none;
   }
 }

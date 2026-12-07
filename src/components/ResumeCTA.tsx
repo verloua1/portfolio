@@ -16,7 +16,7 @@ export default function ResumeCTA({ index = "04" }: { index?: string }) {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-60px" }}
           transition={{ duration: 0.5 }}
-          className="flex flex-col items-start justify-between gap-6 rounded-lg border border-border bg-surface p-8 sm:flex-row sm:items-center"
+          className="flex flex-col items-start justify-between gap-6 brutal p-8 sm:flex-row sm:items-center"
         >
           <p className="max-w-md text-sm leading-relaxed text-muted sm:text-base">
             Everything above, plus certifications and education, in one PDF.
@@ -25,7 +25,7 @@ export default function ResumeCTA({ index = "04" }: { index?: string }) {
           <a
             href={profile.resumeUrl}
             download
-            className="inline-flex items-center gap-2 rounded-full bg-cream px-5 py-3 text-sm font-medium text-background transition-opacity hover:opacity-90"
+            className="btn btn-primary px-5 py-3 text-sm"
           >
             <Download size={16} />
             Download resume

@@ -54,7 +54,7 @@ export default function Experience({
                   </p>
 
                   {job.program && (
-                    <div className="mt-3 flex gap-3 rounded-md border border-l-2 border-border border-l-accent bg-surface px-3 py-2.5">
+                    <div className="mt-3 flex gap-3 rounded-md border-2 border-ink border-l-4 border-l-accent bg-surface px-3 py-2.5">
                       <Landmark size={16} className="mt-0.5 flex-none text-accent" />
                       <p className="text-sm leading-relaxed text-muted">
                         <span className="font-semibold text-foreground">{job.program.amount}</span>{" "}

@@ -12,10 +12,10 @@ export default function Credentials() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: "-60px" }}
         transition={{ duration: 0.5 }}
-        className="mx-auto flex max-w-6xl flex-col gap-6 rounded-lg border border-border bg-surface p-6 sm:flex-row sm:items-center sm:justify-between"
+        className="mx-auto flex max-w-6xl flex-col gap-6 brutal p-6 sm:flex-row sm:items-center sm:justify-between"
       >
         <div className="flex items-start gap-3">
-          <ShieldCheck size={20} className="mt-0.5 flex-none text-accent-blue" />
+          <ShieldCheck size={20} className="mt-0.5 flex-none text-accent" />
           <div>
             <p className="font-mono text-xs uppercase tracking-wide text-muted">
               Clearance

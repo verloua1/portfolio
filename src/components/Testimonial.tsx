@@ -15,7 +15,7 @@ export default function Testimonial() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-80px" }}
             transition={{ duration: 0.6, delay: i * 0.1 }}
-            className="flex flex-col gap-5 rounded-lg border border-border bg-surface p-6"
+            className="flex flex-col gap-5 brutal p-6"
           >
             <Quote size={28} className="text-accent" />
             <blockquote className="text-base font-medium leading-relaxed text-foreground sm:text-lg">

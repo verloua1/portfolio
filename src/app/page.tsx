@@ -1,25 +1,23 @@
-import Nav from "@/components/Nav";
-import Hero from "@/components/Hero";
-import StatsStrip from "@/components/StatsStrip";
-import Skills from "@/components/Skills";
-import Credentials from "@/components/Credentials";
-import Experience from "@/components/Experience";
-import Testimonial from "@/components/Testimonial";
-import ResumeCTA from "@/components/ResumeCTA";
+import { ExperienceSummary } from "@/components/Experience";
 import Footer from "@/components/Footer";
+import Hero from "@/components/Hero";
+import Nav from "@/components/Nav";
+import SelectedWork from "@/components/SelectedWork";
+import Skills from "@/components/Skills";
+import Stats from "@/components/Stats";
+import Testimonials from "@/components/Testimonials";
 
 export default function Home() {
   return (
     <>
       <Nav />
-      <main className="flex flex-1 flex-col">
+      <main className="flex-1">
         <Hero />
-        <StatsStrip />
+        <Stats />
+        <SelectedWork />
+        <ExperienceSummary />
+        <Testimonials />
         <Skills />
-        <Credentials />
-        <Experience condensed />
-        <Testimonial />
-        <ResumeCTA index="03" />
       </main>
       <Footer />
     </>

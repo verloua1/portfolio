@@ -21,7 +21,7 @@ export const stats = [
 ];
 
 export const credentials = {
-  clearance: "Active Public Trust (MBI), Dept. of Treasury, favorably adjudicated through Feb 2031",
+  clearance: "Active Public Trust (MBI), Dept. of Treasury, favorably adjudicated through Mar 2031",
   certifications: [
     "NVIDIA AI Technical Curriculum (2025)",
     "Deloitte GPS Generative AI Fundamentalist",
@@ -106,6 +106,17 @@ export type ExperienceEntry = {
 };
 
 export const experience: ExperienceEntry[] = [
+  {
+    role: "Full Stack Developer",
+    org: "Anika Systems",
+    context: "IRS Computer-Assisted Publishing System (CAPS)",
+    dates: "Nov 2026 — Present",
+    location: "Remote",
+    bullets: [
+      "Rebuilt core modules of CAPS, the IRS platform managing forms, publications, and order fulfillment for TFOP, VITA, and TCE partners nationwide, replacing unsupported legacy components with a unified Spring Boot 3 / React 19 stack deployed as a single JAR.",
+      "Scoped, designed, and shipped a full-stack mass-email feature (Spring Boot, React 19 / RTK Query) end to end on top of an existing scheduling engine, adding template editing, scheduling, and delivery tracking for 6,000+ partner accounts through three new role-secured endpoints, with zero database changes.",
+    ],
+  },
   {
     role: "Java Developer",
     org: "Cybermedia Technologies (CTEC)",

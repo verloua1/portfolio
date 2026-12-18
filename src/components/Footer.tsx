@@ -1,54 +1,28 @@
-"use client";
-
-import { motion } from "framer-motion";
 import { Mail } from "lucide-react";
-import LinkedinIcon from "./icons/LinkedinIcon";
 import { profile } from "@/lib/data";
-
-const links = [
-  { href: `mailto:${profile.email}`, label: profile.email, icon: Mail },
-  { href: profile.linkedin, label: "LinkedIn", icon: LinkedinIcon },
-];
+import LinkedinIcon from "./icons/LinkedinIcon";
 
 export default function Footer() {
   return (
-    <footer id="contact" className="px-6 py-20 sm:px-10 sm:py-28">
-      <div className="mx-auto flex max-w-6xl flex-col items-start gap-10">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-60px" }}
-          transition={{ duration: 0.5 }}
-        >
-          <p className="font-mono text-xs uppercase tracking-[0.2em] text-muted">
-            Let&apos;s talk
-          </p>
-          <h2 className="mt-2 max-w-xl text-3xl font-semibold tracking-tight text-foreground sm:text-5xl">
-            Open to full-stack engineering roles.
-          </h2>
-          <p className="mt-4 max-w-md text-muted">
-            Reach out directly by email or LinkedIn — no forms, no gatekeeping.
-          </p>
-        </motion.div>
-
-        <div className="flex flex-wrap gap-4">
-          {links.map(({ href, label, icon: Icon }) => (
-            <a
-              key={label}
-              href={href}
-              target={href.startsWith("http") ? "_blank" : undefined}
-              rel={href.startsWith("http") ? "noopener noreferrer" : undefined}
-              className="group btn px-5 py-3 font-mono text-sm"
-            >
-              <Icon size={16} />
-              {label}
-            </a>
-          ))}
+    <footer id="contact" className="mx-auto w-full max-w-6xl px-6 pt-16 pb-10 sm:px-10 sm:pt-24">
+      <div className="border-t-2 border-foreground pt-8">
+        <h2 className="section-title">Open to full-stack engineering roles.</h2>
+        <p className="mt-3 text-muted">
+          Reach out directly by email or LinkedIn — no forms, no gatekeeping.
+        </p>
+        <div className="mt-6 flex flex-wrap gap-3">
+          <a href={`mailto:${profile.email}`} className="button">
+            <Mail size={18} aria-hidden="true" />
+            {profile.email}
+          </a>
+          <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" className="button">
+            <LinkedinIcon size={18} />
+            LinkedIn
+          </a>
         </div>
-
-        <div className="w-full border-t border-border pt-6 text-xs text-muted">
-          © 2026 {profile.name}. Built with Next.js, Tailwind CSS & Framer Motion.
-        </div>
+        <p className="mt-16 text-small text-muted">
+          © 2026 {profile.name}. Built with Next.js and Tailwind CSS.
+        </p>
       </div>
     </footer>
   );

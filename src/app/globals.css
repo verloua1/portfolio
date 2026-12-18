@@ -1,167 +1,120 @@
 @import "tailwindcss";
 
+/* Warm paper palette, light by default with a matching dark mode */
 :root {
   --background: #eee9df;
+  --surface: #f8f5ee;
+  --surface-2: #e4ddd0;
   --foreground: #2b2a27;
   --muted: #55514a;
-  --line: #c5beb0;
-  --proof: #b9e04f;
-  --on-proof: #1b1b1a;
+  --subtle: #99938a;
+  --border: rgba(43, 42, 39, 0.14);
+  --ink: #2b2a27;
+  --shadow: #8f8a80;
+  --accent: #3554f5;
+  --accent-hover: #2340d6;
+  --on-accent: #f8f5ee;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
     --background: #1b1b1a;
+    --surface: #232321;
+    --surface-2: #2c2c2a;
     --foreground: #dcd8cf;
     --muted: #b8b3aa;
-    --line: #45443f;
-    --proof: #c9f07a;
+    --subtle: #6b665c;
+    --border: rgba(220, 216, 207, 0.12);
+    --ink: #dcd8cf;
+    --shadow: #3a3833;
+    --accent: #8ea2ff;
+    --accent-hover: #aabaff;
+    --on-accent: #1b1b1a;
   }
 }
 
 @theme inline {
   --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
   --color-foreground: var(--foreground);
   --color-muted: var(--muted);
-  --color-line: var(--line);
-  --font-sans: var(--font-archivo), system-ui, sans-serif;
-  --text-small: 0.9375rem;
-  --text-small--line-height: 1.55;
-  --text-item: 1.375rem;
-  --text-item--line-height: 1.25;
+  --color-subtle: var(--subtle);
+  --color-border: var(--border);
+  --color-ink: var(--ink);
+  --color-accent: var(--accent);
+  --font-sans: var(--font-inter), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
 }
 
 html {
-  color-scheme: light dark;
   scroll-behavior: smooth;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-size: 1rem;
-  line-height: 1.55;
-}
-
-@media (min-width: 40rem) {
-  body {
-    font-size: 1.0625rem;
-    line-height: 1.6;
-  }
-}
-
-/* Anchored sections must clear the sticky header */
-[id] {
-  scroll-margin-top: 5.5rem;
-}
-
-h1,
-h2,
-h3 {
-  font-stretch: 88%;
-  font-weight: 700;
-}
-
-h1,
-h2 {
-  text-wrap: balance;
-}
-
-p {
-  text-wrap: pretty;
-}
-
-:focus-visible {
-  outline: 2px solid var(--foreground);
-  outline-offset: 3px;
 }
 
 ::selection {
-  background: var(--foreground);
-  color: var(--background);
+  background: var(--accent);
+  color: var(--on-accent);
 }
 
-.headline {
-  font-size: clamp(2.75rem, 8.2vw, 6.5rem);
-  font-stretch: 80%;
-  letter-spacing: -0.025em;
-  line-height: 0.98;
+* {
+  scroll-margin-top: 5.5rem;
 }
 
-.section-title {
-  font-size: clamp(1.875rem, 3.4vw, 2.5rem);
-  letter-spacing: -0.015em;
-  line-height: 1.1;
+/* Solid border + hard offset shadow */
+.brutal {
+  border: 2px solid var(--ink);
+  border-radius: 0.375rem;
+  background: var(--surface);
+  box-shadow: 2px 2px 0 var(--shadow);
 }
 
-/* Reserved for a project's proven result. See docs/DESIGN.md. */
-.proof {
-  background: var(--proof);
-  box-decoration-break: clone;
-  -webkit-box-decoration-break: clone;
-  color: var(--on-proof);
-  font-size: clamp(1.25rem, 2vw, 1.5rem);
-  font-stretch: 88%;
-  font-weight: 700;
-  line-height: 1.5;
-  padding: 0.1em 0.35em;
+.brutal-hover {
+  transition: transform 0.1s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.1s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
-.text-link {
-  text-decoration: underline;
-  text-decoration-color: var(--muted);
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.25em;
+.brutal-hover:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 4px 4px 0 var(--shadow);
 }
 
-.text-link:hover {
-  text-decoration-color: currentColor;
-  text-decoration-thickness: 2px;
-}
-
-.button {
-  align-items: center;
-  border: 2px solid var(--foreground);
+.btn {
   display: inline-flex;
-  font-weight: 600;
+  align-items: center;
   gap: 0.5rem;
-  min-height: 2.75rem;
-  padding: 0.5rem clamp(0.75rem, 3vw, 1.125rem);
+  border: 2px solid var(--ink);
+  border-radius: 0.375rem;
+  background: var(--surface);
+  color: var(--foreground);
+  box-shadow: 2px 2px 0 var(--shadow);
+  font-weight: 500;
+  transition: transform 0.1s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.1s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
-.button-solid {
-  background: var(--foreground);
-  color: var(--background);
+.btn:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 4px 4px 0 var(--shadow);
 }
 
-.button:hover {
-  text-decoration: underline;
-  text-underline-offset: 0.25em;
+.btn-primary {
+  background: var(--accent);
+  color: var(--on-accent);
 }
 
-/* Both bars draw at the real 30:1 ratio, so the old one is still going long after the new one is done. */
-@keyframes run {
-  from {
-    transform: scaleX(0);
-  }
-}
-
-.run-bar {
-  animation: run 3s linear;
-  height: 1.5rem;
-  transform-origin: left;
-}
-
-.run-bar-new {
-  animation-duration: 0.1s;
+.btn-primary:hover {
+  background: var(--accent-hover);
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-
-  .run-bar {
-    animation: none;
+  .btn,
+  .brutal-hover {
+    transition: none;
   }
 }

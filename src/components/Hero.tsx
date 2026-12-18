@@ -1,29 +1,114 @@
-import { Download } from "lucide-react";
+"use client";
+
+import { useEffect, useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { ArrowDown, Download } from "lucide-react";
 import { profile } from "@/lib/data";
-import SpeedRun from "./SpeedRun";
+import TerminalCard from "./TerminalCard";
+
+function useRoleCycle(roles: string[], interval = 2800) {
+  const [index, setIndex] = useState(0);
+
+  useEffect(() => {
+    const t = setInterval(() => setIndex((i) => (i + 1) % roles.length), interval);
+    return () => clearInterval(t);
+  }, [roles.length, interval]);
+
+  return roles[index];
+}
 
 export default function Hero() {
-  return (
-    <section id="home" className="mx-auto w-full max-w-6xl px-6 pt-10 sm:px-10 sm:pt-14">
-      <h1 className="headline max-w-5xl">I replace old IRS systems without breaking them.</h1>
+  const role = useRoleCycle(profile.roles);
 
-      <div className="mt-7 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+  return (
+    <section
+      id="home"
+      className="relative flex min-h-screen items-center overflow-hidden border-b border-border px-6 pt-24 sm:px-10"
+    >
+      <div className="relative mx-auto grid w-full max-w-6xl gap-16 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
         <div>
-          <p className="font-semibold">{profile.roles.join(", ")}</p>
-          <p className="mt-1 text-muted">{profile.status}</p>
+          <motion.p
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5 }}
+            className="font-mono text-sm text-muted"
+          >
+            {profile.status}
+          </motion.p>
+
+          <motion.h1
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.1 }}
+            className="mt-4 text-5xl font-semibold tracking-tight text-foreground sm:text-7xl md:text-8xl"
+          >
+            {profile.name}
+          </motion.h1>
+
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.2 }}
+            className="mt-5 h-8 text-lg sm:text-xl"
+          >
+            <AnimatePresence mode="wait">
+              <motion.span
+                key={role}
+                initial={{ opacity: 0, y: 6 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -6 }}
+                transition={{ duration: 0.4 }}
+                className="inline-block text-accent"
+              >
+                {role}
+              </motion.span>
+            </AnimatePresence>
+          </motion.div>
+
+          <motion.p
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.3 }}
+            className="mt-6 max-w-xl text-base leading-relaxed text-muted sm:text-lg"
+          >
+            {profile.bio}
+          </motion.p>
+
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.4 }}
+            className="mt-9 flex flex-wrap items-center gap-3"
+          >
+            <a
+              href={profile.resumeUrl}
+              download
+              className="btn btn-primary px-5 py-3 text-sm"
+            >
+              <Download size={16} />
+              Download resume
+            </a>
+            <a
+              href="#contact"
+              className="btn px-5 py-3 text-sm"
+            >
+              Get in touch
+            </a>
+          </motion.div>
         </div>
-        <div className="flex flex-none flex-wrap gap-3">
-          <a href={profile.resumeUrl} download className="button button-solid">
-            <Download size={18} aria-hidden="true" />
-            Download resume
-          </a>
-          <a href="#contact" className="button">
-            Get in touch
-          </a>
+
+        <div className="hidden lg:block">
+          <TerminalCard />
         </div>
       </div>
 
-      <SpeedRun />
+      <a
+        href="#skills"
+        aria-label="Scroll to skills"
+        className="absolute bottom-8 left-1/2 hidden -translate-x-1/2 text-muted transition-colors hover:text-foreground sm:block"
+      >
+        <ArrowDown className="animate-bounce" size={20} />
+      </a>
     </section>
   );
 }

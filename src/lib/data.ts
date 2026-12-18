@@ -1,7 +1,12 @@
 export const profile = {
   name: "Louis Vera",
-  headline: "Full-stack engineer building software people depend on.",
-  bio: "I build backend systems and the interfaces on top of them: REST APIs, batch pipelines, and schema-driven UIs. Lately that has meant modernizing federal platforms that handle millions of records a year.",
+  roles: [
+    "Full Stack Engineer",
+    "Java / Spring Boot Developer",
+    "React / Next.js Developer",
+  ],
+  bio: "I build backend systems and the interfaces on top of them: REST APIs, batch pipelines, and schema-driven UIs that process millions of records a year. My work has centered on IRS modernization, where I've owned architecture decisions on production systems handling zero-downtime migrations and legacy replacement, delivered in fast-paced, high-velocity Agile environments inside federal systems.",
+  status: "IRS modernization specialist — Java/Spring Boot & React",
   email: "louisvera01@gmail.com",
   linkedin: "https://linkedin.com/in/louis-vera",
   resumeUrl: "/veraLouisResume.pdf",
@@ -91,7 +96,6 @@ export const skills = [
 ];
 
 export type ExperienceEntry = {
-  id: string;
   role: string;
   org: string;
   context: string;
@@ -104,7 +108,6 @@ export type ExperienceEntry = {
 export const experience: ExperienceEntry[] = [
   {
     role: "Full Stack Developer",
-    id: "anika",
     org: "Anika Systems",
     context: "IRS Computer-Assisted Publishing System (CAPS)",
     program: {
@@ -120,7 +123,6 @@ export const experience: ExperienceEntry[] = [
   },
   {
     role: "Java Developer",
-    id: "ctec",
     org: "Cybermedia Technologies (CTEC)",
     context: "Enterprise intake platform for large-scale document processing",
     program: {
@@ -137,7 +139,6 @@ export const experience: ExperienceEntry[] = [
   },
   {
     role: "Full Stack Engineer",
-    id: "s2",
     org: "S2 Technovations",
     context: "Error resolution platform for high-volume form validation",
     program: {
@@ -161,7 +162,6 @@ export const experience: ExperienceEntry[] = [
   },
   {
     role: "Software Developer",
-    id: "deloitte",
     org: "Deloitte",
     context: "Legacy mainframe-to-Java modernization, plus a tooling initiative",
     program: {
@@ -180,8 +180,6 @@ export const experience: ExperienceEntry[] = [
 ];
 
 export type ShippedEntry = {
-  id: string;
-  replaced?: { before: string; after: string };
   title: string;
   tagline: string;
   metric: string;
@@ -191,58 +189,17 @@ export type ShippedEntry = {
 
 export const shipped: ShippedEntry[] = [
   {
-    id: "harvest",
-    title: "Legacy Tooling Modernization (HARVEST)",
-    replaced: {
-      before: "50+ VBA modules",
-      after: "Java, converted one module at a time against tests of the old behavior",
-    },
-    tagline: "30× performance gain on a critical internal tool",
-    metric: "30× faster, 10% fewer defects",
-    tech: ["Java", "Spring", "VBA → Java Migration", "JUnit"],
+    title: "Examiner Reports Suite",
+    tagline: "Five report types built end-to-end, from stored procedure to UI",
+    metric: "5 report types, used daily by tax examiners",
+    tech: ["Java", "Spring Boot", "Oracle (Stored Procs)", "React"],
     bullets: [
-      "Wrote JUnit characterization tests against the existing VBA behavior before converting a line of code — then converted 50+ modules against that suite, one at a time, with 100% functional parity and zero regressions.",
-      "Added CI validation on top of the rebuilt tool, cutting defects by 10% and unlocking a 30× speedup for 120+ daily users.",
+      "Built the Interest Jeopardy Report, Interest Jeopardy Report Summary, 1340, 1340_NEW, and 1341 reports end-to-end — stored procedures, row mappers, and a full controller/service/repository stack feeding a dedicated query POJO.",
+      "Surfaced IMF/BMF status, service center, balance due/overpayment amounts, and days overdue in ERA's Reports tab, used daily by tax examiners for case review.",
     ],
   },
   {
-    id: "erinv",
-    title: "ERINV Legacy Modernization",
-    replaced: {
-      before: "A legacy IDRS command code",
-      after: "A Spring Boot API with an accessible React search screen",
-    },
-    tagline: "A legacy IDRS command code rebuilt as a compliant, accessible full-stack feature",
-    metric: "Exact + wildcard lookup, zero PII in request URLs, 508-compliant UI",
-    tech: ["Java", "Spring Boot", "Oracle", "REST", "React"],
-    bullets: [
-      "Replicated the exact and wildcard DLN/TIN lookup behavior of a legacy IDRS command code against the ERS Control File, building the full controller/service/repository stack and testing it end-to-end.",
-      "Used POST instead of GET, with EAG/PING authentication, to keep taxpayer identifiers out of request URLs — meeting FISMA requirements instead of the simpler query-param approach.",
-      "Built the examiner-facing search UI (IMF/BMF, service center, DLN/TIN) in React with ARIA annotations for 508 accessibility compliance.",
-    ],
-  },
-  {
-    id: "payloads",
-    title: "Version-Aware Payload Conversion Layer",
-    replaced: {
-      before: "Records stored in legacy payload versions",
-      after: "One service that reads old and new versions side by side",
-    },
-    tagline: "Zero-downtime compatibility across legacy and new record formats",
-    metric: "Zero-downtime migration, full backward compatibility",
-    tech: ["Java", "Spring Boot", "Polymorphic Deserialization"],
-    bullets: [
-      "Polymorphic deserialization plus a Spring factory pattern with automatic bean detection to handle legacy and new payload versions side-by-side.",
-      "Let the system evolve its data model without breaking existing consumers or requiring a cutover window.",
-    ],
-  },
-  {
-    id: "forms",
     title: "Schema-Driven Multi-Form Rendering Engine",
-    replaced: {
-      before: "A hard-coded screen for every form, which stopped scaling after a handful",
-      after: "One engine that builds each form from a JSON schema",
-    },
     tagline: "React 19 / Next.js 15 form platform for high-volume processing",
     metric: "20+ form types, config-only onboarding",
     tech: ["React 19", "Next.js 15", "TypeScript", "JSON Schema"],
@@ -252,14 +209,34 @@ export const shipped: ShippedEntry[] = [
     ],
   },
   {
-    id: "reports",
-    title: "Examiner Reports Suite",
-    tagline: "Five report types built end-to-end, from stored procedure to UI",
-    metric: "5 report types, used daily by tax examiners",
-    tech: ["Java", "Spring Boot", "Oracle (Stored Procs)", "React"],
+    title: "Version-Aware Payload Conversion Layer",
+    tagline: "Zero-downtime compatibility across legacy and new record formats",
+    metric: "Zero-downtime migration, full backward compatibility",
+    tech: ["Java", "Spring Boot", "Polymorphic Deserialization"],
     bullets: [
-      "Built the Interest Jeopardy Report, Interest Jeopardy Report Summary, 1340, 1340_NEW, and 1341 reports end-to-end — stored procedures, row mappers, and a full controller/service/repository stack feeding a dedicated query POJO.",
-      "Surfaced IMF/BMF status, service center, balance due/overpayment amounts, and days overdue in ERA's Reports tab, used daily by tax examiners for case review.",
+      "Polymorphic deserialization plus a Spring factory pattern with automatic bean detection to handle legacy and new payload versions side-by-side.",
+      "Let the system evolve its data model without breaking existing consumers or requiring a cutover window.",
+    ],
+  },
+  {
+    title: "Legacy Tooling Modernization (HARVEST)",
+    tagline: "30× performance gain on a critical internal tool",
+    metric: "30× faster, 10% fewer defects",
+    tech: ["Java", "Spring", "VBA → Java Migration", "JUnit"],
+    bullets: [
+      "Wrote JUnit characterization tests against the existing VBA behavior before converting a line of code — then converted 50+ modules against that suite, one at a time, with 100% functional parity and zero regressions.",
+      "Added CI validation on top of the rebuilt tool, cutting defects by 10% and unlocking a 30× speedup for 120+ daily users.",
+    ],
+  },
+  {
+    title: "ERINV Legacy Modernization",
+    tagline: "A legacy IDRS command code rebuilt as a compliant, accessible full-stack feature",
+    metric: "Exact + wildcard lookup, zero PII in request URLs, 508-compliant UI",
+    tech: ["Java", "Spring Boot", "Oracle", "REST", "React"],
+    bullets: [
+      "Replicated the exact and wildcard DLN/TIN lookup behavior of a legacy IDRS command code against the ERS Control File, building the full controller/service/repository stack and testing it end-to-end.",
+      "Used POST instead of GET, with EAG/PING authentication, to keep taxpayer identifiers out of request URLs — meeting FISMA requirements instead of the simpler query-param approach.",
+      "Built the examiner-facing search UI (IMF/BMF, service center, DLN/TIN) in React with ARIA annotations for 508 accessibility compliance.",
     ],
   },
 ];

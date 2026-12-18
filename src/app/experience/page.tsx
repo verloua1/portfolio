@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Nav from "@/components/Nav";
-import Experience from "@/components/Experience";
-import Shipped from "@/components/Shipped";
+import CaseStudies from "@/components/CaseStudies";
+import { ExperienceFull } from "@/components/Experience";
 import Footer from "@/components/Footer";
 
 const title = "Experience & Case Studies — Louis Vera";
 const description =
-  "Full work history and case studies for Louis Vera — IRS modernization engineering, Java/Spring Boot microservices, and schema-driven UI platforms.";
+  "Full work history and case studies for Louis Vera — federal platform modernization, Java/Spring Boot microservices, and schema-driven UI platforms.";
 
 export const metadata: Metadata = {
   title,
@@ -26,27 +26,24 @@ export default function ExperiencePage() {
   return (
     <>
       <Nav />
-      <main className="flex flex-1 flex-col pt-24">
-        <div className="border-b border-border px-6 pb-12 sm:px-10">
-          <div className="mx-auto max-w-6xl">
-            <Link
-              href="/"
-              className="font-mono text-xs text-muted transition-colors hover:text-foreground"
-            >
-              ← Back home
+      <main className="flex-1">
+        <div className="mx-auto w-full max-w-6xl px-5 pt-14 sm:px-8 sm:pt-24">
+          <h1 className="headline max-w-5xl">
+            Experience.{" "}
+            <span className="text-muted">Every role, and the engineering behind it.</span>
+          </h1>
+          <p className="mt-8 flex flex-wrap gap-x-6 gap-y-2">
+            <a href="#shipped" className="text-link py-1">
+              Skip to the case studies
+            </a>
+            <Link href="/" className="text-link py-1">
+              Back home
             </Link>
-            <h1 className="mt-4 text-4xl font-semibold tracking-tight text-foreground sm:text-5xl">
-              Experience &amp; Case Studies
-            </h1>
-            <p className="mt-3 max-w-xl text-muted">
-              The full version — every role, every program, and the engineering
-              problems behind each one.
-            </p>
-          </div>
+          </p>
         </div>
 
-        <Experience index="01" />
-        <Shipped index="02" />
+        <ExperienceFull />
+        <CaseStudies />
       </main>
       <Footer />
     </>

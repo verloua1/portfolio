@@ -7,7 +7,7 @@ export function LogoMark({ size, rounded }: { size: number; rounded: boolean }) 
         <rect width="32" height="32" fill="#0a0a0b" />
       )}
       <path d="M6 8h3.2v12.8h4.6V24H6z" fill="#f2f1ee" />
-      <path d="M15 8h3.2l2.3 9.5L22.8 8H26l-4 16h-3z" fill="#2f80ff" />
+      <path d="M15 8h3.2l2.3 9.5L22.8 8H26l-4 16h-3z" fill="#f2f1ee" />
     </svg>
   );
 }

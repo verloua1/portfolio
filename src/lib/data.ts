@@ -110,6 +110,10 @@ export const experience: ExperienceEntry[] = [
     role: "Full Stack Developer",
     org: "Anika Systems",
     context: "IRS Computer-Assisted Publishing System (CAPS)",
+    program: {
+      amount: "$18.2M",
+      note: "IRS task order (2032H524F00375, 2024–2027) for Robotic Process Automation platform support, awarded to Anika Systems under its IRS RPA engineering BPA — the contract my CAPS modernization work falls under.",
+    },
     dates: "Nov 2026 — Present",
     location: "Remote",
     bullets: [

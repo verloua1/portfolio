@@ -1,26 +1,41 @@
-import { credentials, skills } from "@/lib/data";
-import Section from "./Section";
+"use client";
 
-const rows = [
-  { label: "Clearance", value: credentials.clearance },
-  ...skills.map((group) => ({ label: group.category, value: group.items.join(", ") })),
-  { label: "Certifications", value: credentials.certifications.join(", ") },
-];
+import { motion } from "framer-motion";
+import SectionHeading from "./SectionHeading";
+import { skills } from "@/lib/data";
 
 export default function Skills() {
   return (
-    <Section id="skills" title="Skills and clearance">
-      <dl>
-        {rows.map((row) => (
-          <div
-            key={row.label}
-            className="grid gap-x-12 gap-y-1 border-t border-line py-4 lg:grid-cols-[18rem_1fr]"
-          >
-            <dt className="font-semibold">{row.label}</dt>
-            <dd className="max-w-2xl">{row.value}</dd>
-          </div>
-        ))}
-      </dl>
-    </Section>
+    <section id="skills" className="border-b border-border px-6 py-20 sm:px-10 sm:py-28">
+      <div className="mx-auto max-w-6xl">
+        <SectionHeading index="01" eyebrow="Toolbox" title="Skills" />
+
+        <div className="grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+          {skills.map((group, gi) => (
+            <motion.div
+              key={group.category}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-60px" }}
+              transition={{ duration: 0.5, delay: gi * 0.05 }}
+            >
+              <h3 className="mb-4 font-mono text-xs uppercase tracking-[0.2em] text-muted">
+                {group.category}
+              </h3>
+              <div className="flex flex-wrap gap-2">
+                {group.items.map((item) => (
+                  <span
+                    key={item}
+                    className="brutal brutal-hover px-3 py-1.5 text-sm text-foreground"
+                  >
+                    {item}
+                  </span>
+                ))}
+              </div>
+            </motion.div>
+          ))}
+        </div>
+      </div>
+    </section>
   );
 }

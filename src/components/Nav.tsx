@@ -1,60 +1,36 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import { Menu, X } from "lucide-react";
+import { profile } from "@/lib/data";
 
 const links = [
-  { href: "/#skills", label: "Skills" },
   { href: "/experience", label: "Experience" },
+  { href: "/#skills", label: "Skills" },
   { href: "/#resume", label: "Resume" },
 ];
 
 export default function Nav() {
   const [open, setOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
 
   return (
-    <header
-      className={`fixed inset-x-0 top-0 z-50 transition-colors ${
-        scrolled ? "border-b border-border bg-background/90 backdrop-blur-xl" : "border-b border-transparent"
-      }`}
-    >
-      <nav className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4 sm:px-10">
-        <Link href="/" className="flex items-center gap-2.5">
-          <span className="flex h-7 w-7 items-center justify-center brutal font-mono text-xs font-semibold text-foreground">
-            LV
-          </span>
-          <span className="font-mono text-sm font-medium tracking-tight text-foreground">
-            louis vera
-          </span>
+    <header className="sticky top-0 z-50 border-b border-line bg-background">
+      <nav
+        aria-label="Main"
+        className="mx-auto flex min-h-16 max-w-6xl items-center justify-between px-6 sm:px-10"
+      >
+        <Link href="/" className="py-2 text-lg font-bold">
+          {profile.name}
         </Link>
 
-        <ul className="hidden items-center gap-8 md:flex">
+        <div className="hidden items-center gap-8 md:flex">
           {links.map((link) => (
-            <li key={link.href}>
-              <a
-                href={link.href}
-                className="text-sm text-muted transition-colors hover:text-foreground"
-              >
-                {link.label}
-              </a>
-            </li>
+            <Link key={link.href} href={link.href} className="py-2 hover:underline hover:underline-offset-4">
+              {link.label}
+            </Link>
           ))}
-        </ul>
-
-        <div className="hidden items-center gap-3 md:flex">
-          <Link
-            href="/#contact"
-            className="btn btn-primary px-4 py-2 text-sm"
-          >
+          <Link href="/#contact" className="button">
             Get in touch
           </Link>
         </div>
@@ -63,32 +39,26 @@ export default function Nav() {
           type="button"
           aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open}
-          onClick={() => setOpen((v) => !v)}
-          className="flex h-9 w-9 items-center justify-center rounded-md border border-border text-foreground md:hidden"
+          aria-controls="mobile-menu"
+          onClick={() => setOpen((wasOpen) => !wasOpen)}
+          className="-mr-2.5 flex h-11 w-11 items-center justify-center md:hidden"
         >
-          {open ? <X size={18} /> : <Menu size={18} />}
+          {open ? <X size={24} /> : <Menu size={24} />}
         </button>
       </nav>
 
       {open && (
-        <div className="flex flex-col gap-1 border-t border-border bg-background px-6 py-4 md:hidden">
-          {links.map((link) => (
-            <a
+        <div id="mobile-menu" className="border-t border-line px-6 py-3 md:hidden">
+          {[...links, { href: "/#contact", label: "Get in touch" }].map((link) => (
+            <Link
               key={link.href}
               href={link.href}
               onClick={() => setOpen(false)}
-              className="block py-2 text-sm text-muted transition-colors hover:text-foreground"
+              className="block py-3 text-item font-semibold"
             >
               {link.label}
-            </a>
+            </Link>
           ))}
-          <Link
-            href="/#contact"
-            onClick={() => setOpen(false)}
-            className="btn btn-primary mt-2 w-fit px-4 py-2 text-sm"
-          >
-            Get in touch
-          </Link>
         </div>
       )}
     </header>
